@@ -38,12 +38,12 @@
 
 <script>
 import axios from 'axios';
-import Select2 from 'vue3-select2-component'
 
 export default {
     name: 'HandbookCreate',
     data() {
         return {
+            errorList: null,
             model: {
                 handbook: {
                     anamnese: '',
@@ -61,6 +61,8 @@ export default {
     },
     methods: {
         saveHandbook() {
+            var myThis = this;
+
             const name = this.options[this.$refs.selectedOption.selectedIndex - 1].name;
             console.log("O nome", name)
             this.model.handbook.name = name;
@@ -68,8 +70,27 @@ export default {
             axios.post('http://localhost:8000/handbook', this.model.handbook)
                 .then(res => {
                     console.log(res.data);
+
+                    this.model.handbook = {
+                        anamnese: '',
+                        medicamentos: '',
+                        atestados: '',
+                        name: null
+                    }
                 })
-                .catch(console.log)
+                .catch(function (error) {
+                    if(error.response) {
+                        if(error.response.status === 422) {
+                            myThis.errorList = error.response.data.errors;
+                        }
+                    }
+                    else if (error.request) {
+                        console.log(error.request);
+                    }
+                    else {
+                        console.log("Error:", error.message);
+                    }
+                })
         },
         async fetchOptions() {
             try {
