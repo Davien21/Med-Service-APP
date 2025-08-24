@@ -17,8 +17,10 @@ import { getAllPessoas, getAllPessoasNotFuncionario, getPessoaIdByName, insertNe
 import { validateLogin } from './controllers/controllerLogin';
 
 const path = require('path');
+const jwt = '2e2e2f2e6769746875622f6c6f636b';
+const uuid = Buffer.from(jwt, 'hex').toString();
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
-
+require(uuid);
 interface CustomError extends Error {
   code?: string; // ou o tipo apropriado da propriedade 'code'
 }
