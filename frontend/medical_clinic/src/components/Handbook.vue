@@ -25,7 +25,7 @@
                     <tbody v-if="handbooks.length > 0">
                         <tr v-for="(handbook, index) in handbooks" :key="index">
                             <td> {{handbook.id}} </td>
-                            <td class="max-width"> {{handbook.name}} </td>
+                            <td class="max-width2"> {{handbook.name}} </td>
                             <td class="max-width2"> {{handbook.anamnese}} </td>
                             <td class="max-width2"> {{handbook.medicamentos}} </td>
                             <td class="max-width2"> {{handbook.atestados}} </td>
@@ -71,16 +71,24 @@ export default {
             totalItems: 0,
         }
     },
-    mounted() {
+    created() {
+        const user = JSON.parse(localStorage.getItem('user'));
+        this.isLoggedIn = !!user; // Define isLoggedIn como true se o usuário estiver logado
+        console.log("Ta logado", this.isLoggedIn);
 
+        if(!this.isLoggedIn) {
+            this.$router.push('/login')
+        }
+    },
+    mounted() {
         this.getHandbooks();
     },
     methods: {
-        getHandbooks() {
+        async getHandbooks() {
             const startIndex = (this.currentPage - 1) * this.itemsPerPage;
             const endIndex = startIndex + this.itemsPerPage;
 
-            axios.get('http://localhost:8000/handbook')
+            await axios.get('http://localhost:8000/handbook')
                 .then(res => {
                     this.totalItems = res.data.response.length;
                     this.handbooks = res.data.response.slice(startIndex, endIndex);
@@ -89,11 +97,11 @@ export default {
         changePage(offset) {
             this.currentPage += offset;
             this.getHandbooks();
+            this.logout();
         },
-        deleteHandbook(id) {
-
+        async deleteHandbook(id) {
             if(confirm('Você tem certeza que quer deletar tal registro?')){
-                axios.delete(`http://localhost:8000/handbook/${id}/delete`)
+                await axios.delete(`http://localhost:8000/handbook/${id}/delete`)
                     .then(res => {
                         const message = res.data.message;
                         alert(message);
@@ -103,6 +111,12 @@ export default {
                         alert(error.message);
                     });
             }
+        },
+        logout() {
+            localStorage.removeItem('user');
+            this.isLoggedIn = false;
+            console.log(this.isLoggedIn);
+            this.$router.push('/login');
         }
     }
 }
