@@ -83,7 +83,7 @@ export default {
         },
         changePage(offset) {
             this.currentPage += offset;
-            this.getPacientes();
+            this.getAgenda();
         },
         dataFormatada(dataHora) {
             const optionsData = { year: 'numeric', month: '2-digit', day: '2-digit' };
