@@ -28,57 +28,34 @@ The restricted access part of the application includes screens/pages for the fol
 ## Getting Started
 
 To run this web application locally, follow these steps:
+#### Install and use Node.js 20.19.5 (LTS)
+```
+nvm install 20.19.5
+nvm use 20.19.5
+```
+#### Install Yarn globally
+```
+npm install --global yarn
+```
 
 ### Installation
 
-### Frontend
-
-1. Go to "frontend" folder
+1. Install the dependencies
 ```
-cd frontend
+yarn install
 ```
 
-2. Go to "medical_clinic" folder
+2. Start the frontend & backend
 ```
-cd medical_clinic
-```
-
-3. Install the dependencies
-```
-npm install
+yarn start
 ```
 
-4. Start the frontend application
-```
-npm start
-```
-
-5. Access the web application via your preferred web browser.
+3. Access the web application via your preferred web browser.
 ```
 http://localhost:3000
 ```
 
-
-### Backend
-
-1. Go to "backend" folder
-```
-cd backend
-```
-
-2. Install the dependencies
-```
-npm install
-```
-
-3. Configure the database connection settings in the application to match your local environment. Check ".env" file
-
-4. Start the frontend application
-```
-npm start
-```
-
-5. Access the web application via your preferred web browser.
+4. Access the web application via your preferred web browser.
 ```
 http://localhost:8000
 ```
