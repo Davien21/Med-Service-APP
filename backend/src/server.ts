@@ -7,7 +7,7 @@ import { getAllProntuarioRecords, insertNewProtuarioRecord, getDataFromId, getPa
 import { updateIdPaciente, updateAnamnese, updateAtestados, updateMedicamentos, deleteProntuario } from './controllers/controllerProntuario';
 import { getAllPacientNames, getIdFromName, insertNewPaciente, getAllPacientes , deletePaciente, getPacienteById, updatePaciente } from './controllers/controllerPaciente';
 
-import {getAllAgenda,getAgendaByMedicoId,insertNewAgenda,deleteAgendaById, getAllAgendaMedNames} from './controllers/controllerAgenda';
+import {getAllAgenda,getAgendaByMedicoId,insertNewAgenda,deleteAgendaById, getAllAgendaMedNames, getAppointmentsByPatientId} from './controllers/controllerAgenda';
 
 
 
@@ -838,6 +838,29 @@ if(env.PORT !== undefined) {
     catch (error) {
       console.log(error);
       res.status(500).json({ error });
+    }
+  });
+
+  app.get('/patients/:id/appointments', async (req: Request, res: Response) => {
+    try {
+      const { id } = req.params;
+      const patientId = parseInt(id);
+
+      console.log('Getting appointments for patient ID:', patientId);
+
+      const appointments = await getAppointmentsByPatientId(patientId);
+
+      res.status(200).json({ 
+        message: 'Appointments retrieved successfully', 
+        appointments 
+      });
+    } 
+    catch (error) {
+      console.log('Error getting patient appointments:', error);
+      res.status(500).json({ 
+        error: 'Error retrieving patient appointments',
+        details: error instanceof Error ? error.message : 'Unknown error'
+      });
     }
   });
 

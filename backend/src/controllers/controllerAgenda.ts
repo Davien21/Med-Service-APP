@@ -118,4 +118,46 @@ async function getAllAgendaMedNames(){
 }
 
 
-export { getAllAgenda,getAgendaByMedicoId,insertNewAgenda,deleteAgendaById, getAllAgendaMedNames };
+async function getAppointmentsByPatientId(patientId: number){
+    // First get the patient's name
+    const patientSql = `SELECT P.name as patientName 
+                        FROM Paciente Pa 
+                        INNER JOIN Pessoa P ON Pa.pessoaId = P.id 
+                        WHERE Pa.id = ?`;
+    
+    // Then get appointments for that patient by name
+    const appointmentsSql = `SELECT A.id, A.data, A.horario, A.name as patientName, A.email, A.telefone,
+                                   P.name as doctorName, M.especialidade
+                            FROM Agenda A 
+                            INNER JOIN Medico M ON A.medicoID = M.id 
+                            INNER JOIN Funcionario F ON M.funcionarioID = F.id 
+                            INNER JOIN Pessoa P ON F.pessoaID = P.id
+                            WHERE A.name = ?
+                            ORDER BY A.data DESC, A.horario DESC`;
+
+    let connection;
+
+    try {
+        connection = await getDB();
+        const query = promisify(connection.query).bind(connection);
+        
+        // Get patient name first
+        const patientResult = await query({ sql: patientSql, values: [patientId] });
+        
+        if (patientResult.length === 0) {
+            return []; // Patient not found
+        }
+        
+        const patientName = patientResult[0].patientName;
+        
+        // Get appointments for this patient
+        const appointments = await query({ sql: appointmentsSql, values: [patientName] });
+        
+        return appointments;
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+export { getAllAgenda,getAgendaByMedicoId,insertNewAgenda,deleteAgendaById, getAllAgendaMedNames, getAppointmentsByPatientId };

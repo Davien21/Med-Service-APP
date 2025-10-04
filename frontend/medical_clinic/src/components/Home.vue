@@ -7,6 +7,14 @@
                 <p class="TextoBranco" >
                     Uma clínica médica fundamenta-se na ética, garantindo respeito à dignidade e autonomia do paciente. A humanização destaca-se pela empatia, acolhimento e consideração aos aspectos emocionais, promovendo uma experiência de cuidado completa.
                 </p>
+                <div class="button-container">
+                    <router-link to="/scheduling" class="appointment-button">
+                        <span class="button-text">Go to Appointments</span>
+                        <svg class="button-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z" fill="currentColor"/>
+                        </svg>
+                    </router-link>
+                </div>
             </div>
 
             <div class="Lista-CardDoutores">
@@ -269,7 +277,7 @@ background-position: center center;
     width: 25%;
   float: left; 
   box-sizing: border-box;
-  
+  padding: 40px 60px;
 }
 .TextoBranco{
 color: #ffffff ;
@@ -333,6 +341,95 @@ mix-blend-mode: overlay;
         box-sizing: border-box;
         border: 0px none rgb(59, 76, 102);
         vertical-align: baseline;
+}
+
+/* Appointment Button Styles */
+.button-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.appointment-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #31AFB4 0%, #2a9ca1 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 24px rgba(49, 175, 180, 0.3);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.appointment-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(49, 175, 180, 0.4);
+    background: linear-gradient(135deg, #2a9ca1 0%, #31AFB4 100%);
+    text-decoration: none;
+    color: white;
+}
+
+.appointment-button:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 20px rgba(49, 175, 180, 0.3);
+}
+
+.button-text {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.button-icon {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+}
+
+.appointment-button:hover .button-icon {
+    transform: translateX(4px);
+}
+
+/* Improved layout padding */
+.Conteudo-Especialidades{
+    margin-bottom: 40px;
+    padding: 60px 40px;
+}
+
+.Conteudo-Secundario{
+    padding: 60px 40px;
+}
+
+.Lista-Especiadades{
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.ListCard-Principios{
+    justify-content: space-between;
+    margin-left: 60px;
+    margin-top: 60px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.Card-Principios{
+    max-width: 300px;
+    margin-right: 50px;
+    flex: 1;
+    min-width: 250px;
 }
 
 </style>

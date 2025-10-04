@@ -41,27 +41,60 @@ export default {
 <style scoped>
 .footer-container{
     width: 100%;
-height: 160px;
-flex-shrink: 0;
-background: #31AFB4;
-position: relative;
+    height: 180px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #31AFB4 0%, #2a9ca1 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    box-shadow: 0 -4px 20px rgba(49, 175, 180, 0.2);
 }
 .Diretrizes{
     text-decoration: underline;
     color: white;
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
 }
-
 
 .Texto-Diretrizes{
-    position: absolute;
-    bottom: 0;
-    left: 0;
+    display: flex;
+    align-items: center;
 }
-.Texto-Referencias{
 
-position: absolute;
-right: 0;
-margin-right: 60px;
-margin-top: 20px;
+.Texto-Referencias{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.Texto-Referencias p {
+    margin: 0 0 15px 0;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.Texto-Referencias ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.Texto-Referencias li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.Texto-Referencias li:hover {
+    color: #e0f7fa;
+    cursor: pointer;
 }
 </style>
